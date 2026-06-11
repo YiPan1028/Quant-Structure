@@ -1,0 +1,30 @@
+# open_quant local configuration template
+# Copy this file to config.toml if you want to override defaults.
+# Do not put your real Tushare token in this file. Use the TS_TOKEN environment variable.
+
+[data]
+start_date = "20160101"
+db_path = "Data/data.db"
+basic_info_path = "Data/Metadata"
+fetch_log_path = "Data/Metadata/fetch_log.csv"
+
+[tushare]
+token_env = "TS_TOKEN"
+limit_sleep_seconds = 15
+
+[factor]
+min_ic_size = 10
+winsorize_n_sigmas = 3
+
+[refresh]
+financial_renew_days = 180
+basic_renew_days = 365
+industry_renew_days = 365
+
+[database]
+default_save_mode = "append_dedup"
+
+[trade]
+commission_rate = 2.5
+slippage_rate = 0.1
+price_max = 100.0
